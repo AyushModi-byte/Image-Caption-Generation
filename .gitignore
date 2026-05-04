@@ -1,0 +1,20 @@
+# Model weights & data
+model/data/
+model/flickr8k/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pth
+*.pkl
+.env
+
+# Node
+server/node_modules/
+server/uploads/
+
+# OS
+.DS_Store
+Thumbs.db
+model/archive.zip 
+model/archive.zip 

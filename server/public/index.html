@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisionVoice — Emotion-Aware Image Captioning</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">Vision<span>Voice</span></div>
+    <p class="tagline">CNN + LSTM · Emotion-Aware Captioning</p>
+  </header>
+
+  <main>
+    <!-- Upload Zone -->
+    <section class="upload-zone" id="uploadZone">
+      <div class="upload-inner" id="dropArea">
+        <div class="upload-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12M8 8l4-4 4 4"/>
+          </svg>
+        </div>
+        <p class="upload-text">Drop an image here</p>
+        <p class="upload-sub">or</p>
+        <label class="btn-upload" for="fileInput">Browse File</label>
+        <input type="file" id="fileInput" accept="image/*" hidden />
+      </div>
+    </section>
+
+    <!-- Preview -->
+    <section class="preview-section hidden" id="previewSection">
+      <div class="img-wrap">
+        <img id="previewImg" src="" alt="Preview" />
+        <div class="emotion-badge" id="emotionBadge"></div>
+      </div>
+      <button class="btn-generate" id="generateBtn">Generate Caption</button>
+      <button class="btn-reset" id="resetBtn">↩ Reset</button>
+    </section>
+
+    <!-- Result -->
+    <section class="result-section hidden" id="resultSection">
+      <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <p>Analyzing image…</p>
+      </div>
+
+      <div class="caption-cards hidden" id="captionCards">
+        <div class="card card--raw">
+          <span class="card-label">Base Caption</span>
+          <p class="card-text" id="rawCaption"></p>
+        </div>
+        <div class="divider">
+          <span>+ Emotion Layer</span>
+        </div>
+        <div class="card card--emotion">
+          <span class="card-label" id="emotionLabel">Emotion Caption</span>
+          <p class="card-text" id="emotionCaption"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Neural Networks Project · CNN + LSTM + Emotion Heuristic</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
